@@ -1,0 +1,58 @@
+html, body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    background: linear-gradient(rgba(255, 255, 0, 0.152),  rgb(255, 162, 0));
+    background-size: 400% 400%;
+}
+
+h1 {
+    text-align: center;
+    font-size: 30px;
+    font-weight: 500;
+    background-image: repeating-radial-gradient(circle closest-corner at 100px 100px, #ff0000, #ee902b 10%, #ffcc00 20%);
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+}
+
+fieldset {
+    display: flex;
+    flex-direction: column;   
+    border-width: 1px;
+    border-color: rgb(255, 149, 0);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: space-around;
+}
+
+div {
+    padding: 5px 5px 5px 5px ; 
+}
+
+.cursor {
+    cursor: pointer;
+}
+
+.red {
+    color: #ff0000;
+}
+
+.inp::placeholder{
+    color: transparent;
+}
+
+@media (max-width: 768px)  {
+    .inp-l{
+        display: none;
+    }
+    .inp::placeholder{
+        color: grey
+    }
+}
