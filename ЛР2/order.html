@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="author" content="Студент">
+  <meta name="description" content="Сайт кофейни «Зёрнышко»">
+  <meta name="keywords" content="кофе, кофейня, меню, заказ">
+  <title>Кофейня «Зёрнышко» — Заказ</title>
+  <style>
+    body { margin: 0; font-family: Georgia, "Times New Roman", serif; background: #faf3e8; color: #3b2a1c; }
+    #wrap { width: 960px; margin: 0 auto; background: #fff; border: 1px solid #c9b79c; }
+    header { background: #5c3a21; color: #f5e6cf; padding: 12px 20px; overflow: hidden; }
+    header img { float: left; width: 64px; height: 64px; margin-right: 16px; }
+    header h1 { margin: 6px 0 0 0; font-size: 28px; }
+    header p { margin: 4px 0 0 0; font-style: italic; }
+    /* Вертикальное меню слева */
+    #sidebar { float: left; width: 200px; background: #ecd9bd; padding: 14px 0; min-height: 520px; }
+    #sidebar h3 { margin: 0 14px 8px 14px; font-size: 16px; text-transform: uppercase; }
+    #sidebar ul { list-style: none; margin: 0; padding: 0; }
+    #sidebar li a { display: block; padding: 10px 14px; color: #3b2a1c; text-decoration: none; border-bottom: 1px solid #c9b79c; }
+    #sidebar li a:hover { background: #5c3a21; color: #fff; }
+    #sidebar li a.current { background: #5c3a21; color: #fff; }
+    #content { margin-left: 200px; padding: 18px 26px; min-height: 490px; }
+    footer { clear: both; background: #5c3a21; color: #f5e6cf; text-align: center; padding: 10px; font-size: 14px; }
+    h2 { border-bottom: 2px solid #c9b79c; padding-bottom: 4px; }
+    table.price { width: 100%; border-collapse: collapse; }
+    table.price th, table.price td { border: 1px solid #8a6d4b; padding: 6px 10px; text-align: left; }
+    table.price th { background: #ecd9bd; }
+    table.form td { padding: 6px 8px; vertical-align: top; }
+    fieldset { border: 1px solid #c9b79c; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <div id="wrap">
+    <header>
+      <img src="img/logo.png" alt="Логотип кофейни">
+      <h1>Кофейня «Зёрнышко»</h1>
+      <p>Кофе, который согревает</p>
+    </header>
+    <!-- Вертикальное меню -->
+    <nav id="sidebar">
+      <h3>Меню сайта</h3>
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="menu.html">Наше меню</a></li>
+        <li><a href="order.html" class="current">Заказ и отзыв</a></li>
+      </ul>
+    </nav>
+    <div id="content">
+      <h1>Заказ и отзыв</h1>
+      <p>Заполните форму, и мы свяжемся с вами для подтверждения.</p>
+      <form method="post" action="result.php">
+        <fieldset>
+          <legend>Данные гостя</legend>
+          <table class="form">
+            <tr>
+              <td>Ваше имя:</td>
+              <td><input name="fio" size="30" maxlength="40" value="Фамилия И. О."></td>
+            </tr>
+            <tr>
+              <td>Логин:</td>
+              <td><input name="login"></td>
+            </tr>
+            <tr>
+              <td>Пароль:</td>
+              <td><input type="password" name="pass"></td>
+            </tr>
+          </table>
+        </fieldset>
+        <fieldset>
+          <legend>Заказ</legend>
+          <p>
+            Напиток:
+            <select name="drink">
+              <option value="espresso">Эспрессо</option>
+              <option value="latte" selected>Латте</option>
+              <option value="cappuccino">Капучино</option>
+            </select>
+          </p>
+          <p>
+            Добавки:
+            <input name="syrup" type="checkbox" value="vanilla"> ваниль
+            <input name="sugar" type="checkbox" value="sugar" checked> сахар
+          </p>
+          <p>
+            Получение:
+            <input name="way" type="radio" value="in" checked> в кофейне
+            <input name="way" type="radio" value="take"> с собой
+          </p>
+        </fieldset>
+        <p>
+          Ваш отзыв:<br>
+          <textarea name="feedback" cols="50" rows="4"></textarea>
+        </p>
+        <p>
+          <input type="submit" name="button1" value="Отправить данные">
+          <input type="reset" value="Очистить форму">
+        </p>
+      </form>
+    </div>
+    <footer>© 2026 Кофейня «Зёрнышко». Учебный сайт.</footer>
+  </div>
+</body>
+</html>
