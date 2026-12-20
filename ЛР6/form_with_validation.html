@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="forms.css">
+    <title>Заявка для соискателя вакансии на должность разработчика С++</title>
+</head>
+<body>
+    <h1>ЗАЯВКА НА ВАКАНСИЮ РАЗРАБОТЧИКА C++</h1>
+    
+    <!-- Контейнер для вывода результатов -->
+    <div id="resultContainer" style="display: none; background: #f0f8ff; padding: 20px; margin: 20px; border-radius: 10px; border: 2px solid #4a90e2;">
+        <h2>Данные заявки:</h2>
+        <div id="resultData"></div>
+    </div>
+
+    <form name="job_application" id="jobForm">
+        
+        <fieldset>
+            <legend>Персональные данные<span class="red">*</span></legend>
+            
+            <div>
+                <label for="surname" class="inp">Фамилия<span class="red">*</span></label>
+                <div>
+                    <input id="surname" name="surname" class="inp" type="text" placeholder="Фамилия*"> 
+                </div>
+                <span class="error-message" id="surnameError"></span>
+            </div>
+    
+            <div>
+                <input id="name" name="name" class="inp" type="text" placeholder="Имя*"> 
+                <label for="name" class="inp-l">Имя<span class="red">*</span></label>
+                <span class="error-message" id="nameError"></span>
+            </div>
+    
+            <div>
+                <input id="patronymic" name="patronymic" class="inp" type="text" placeholder="Отчество"> 
+                <label for="patronymic" class="inp-l">Отчество</label>
+                <span class="error-message" id="patronymicError"></span>
+            </div>
+
+            <div>
+                <input name="birthdate" id="birthdate" type="date" class="inp" placeholder="Дата рождения*"> 
+                <label for="birthdate" class="inp-l">Дата рождения<span class="red">*</span></label>
+                <span class="error-message" id="birthdateError"></span>
+            </div>
+
+            <div> 
+                <label class="inp">Ваш пол<span class="red">*</span></label>
+                <div>
+                    <input class="inp cursor" type="radio" name="gender" id="gender_female" value="female"> 
+                    <label for="gender_female">Женский</label>
+                </div>
+                <div>
+                    <input class="inp cursor" type="radio" name="gender" id="gender_male" value="male"> 
+                    <label for="gender_male">Мужской</label>
+                </div>
+                <span class="error-message" id="genderError"></span>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Профессиональная информация</legend>
+            
+            <div>
+                <input name="email" id="email" type="email" class="inp" placeholder="Email*"> 
+                <label class="inp-l">Email<span class="red">*</span></label>
+                <span class="error-message" id="emailError"></span>
+            </div>
+
+            <div>
+                <input name="phone" id="phone" type="tel" class="inp" placeholder="Телефон*"> 
+                <label class="inp-l">Телефон<span class="red">*</span></label>
+                <span class="error-message" id="phoneError"></span>
+            </div>
+
+            <div>
+                <input name="city" id="city" type="text" class="inp" placeholder="Город проживания"> 
+                <label class="inp-l">Город проживания</label>
+                <span class="error-message" id="cityError"></span>
+            </div>
+
+            <div>
+                <label class="inp">Уровень C++<span class="red">*</span></label>
+                <select id="level" name="level" class="cursor">
+                    <option value="">Выберите уровень</option>
+                    <option value="Junior">Junior</option>
+                    <option value="Middle">Middle</option>
+                    <option value="Senior">Senior</option>
+                    <option value="Team Lead">Team Lead</option>
+                </select>
+                <span class="error-message" id="levelError"></span>
+            </div>
+
+            <div>
+                <input name="experience" id="experience" type="number" min="0" max="50" class="inp" placeholder="Опыт работы (лет)*"> 
+                <label class="inp-l">Опыт работы (лет)<span class="red">*</span></label>
+                <span class="error-message" id="experienceError"></span>
+            </div>
+
+            <div>
+                <label class="inp">Технологии и навыки</label>
+                <div>
+                    <input type="checkbox" id="skill1" name="skills" value="STL"> 
+                    <label for="skill1" class="cursor">STL</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="skill2" name="skills" value="Boost"> 
+                    <label for="skill2" class="cursor">Boost</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="skill3" name="skills" value="Qt Framework"> 
+                    <label for="skill3" class="cursor">Qt Framework</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="skill4" name="skills" value="Multithreading"> 
+                    <label for="skill4" class="cursor">Multithreading</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="skill5" name="skills" value="Linux/Windows"> 
+                    <label for="skill5" class="cursor">Linux/Windows</label>
+                </div>
+                <span class="error-message" id="skillsError"></span>
+            </div>
+
+            <div>
+                <label class="inp">Резюме<span class="red">*</span></label>
+                <div>
+                    <input name="resume" id="resume" type="file" class="inp" placeholder="Загрузите резюме" accept=".pdf,.doc,.docx"> 
+                </div>
+                <span class="error-message" id="resumeError"></span>
+            </div>
+
+            <div>
+                <input name="salary" id="salary" type="number" class="inp" placeholder="Ожидаемая зарплата (руб)"> 
+                <label class="inp-l">Ожидаемая зарплата (руб)</label>
+                <span class="error-message" id="salaryError"></span>
+            </div>
+
+            <div>
+                <textarea name="additional" id="additional" rows="5" cols="20" placeholder="Дополнительная информация (проекты, достижения)"></textarea>
+                <span class="error-message" id="additionalError"></span>
+            </div>
+        </fieldset>
+
+        <div>
+            <input class="cursor" type="checkbox" id="agreement1" name="agreement1">
+            <label for="agreement1">Я даю согласие на обработку моих персональных данных<span class="red">*</span></label>
+            <span class="error-message" id="agreement1Error"></span>         
+        </div>
+        <div>
+            <input class="cursor" type="checkbox" id="agreement2" name="agreement2">
+            <label for="agreement2">Подтверждаю достоверность предоставленной информации<span class="red">*</span></label>
+            <span class="error-message" id="agreement2Error"></span>         
+        </div>
+        <div>
+            <button class="cursor" type="button" id="submitBtn">
+                Отправить заявку
+            </button>
+            <input class="cursor" type="reset" value="Очистить форму" id="resetBtn">
+        </div>       
+    </form>
+
+    <script src="form-validation.js"></script>
+</body>
+</html>
